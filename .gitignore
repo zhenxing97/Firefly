@@ -50,3 +50,6 @@ package/
 .claude
 .mimocode
 .workbuddy
+
+# deploy tarball
+dist.tar.gz
