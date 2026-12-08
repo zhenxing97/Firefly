@@ -1,27 +1,29 @@
-# 关于我 / About Me
+# 关于我
 
-你好！我是 **夏叶** ，一个在数字世界中默默无闻的一片叶子。
+我是 **王大鱼万岁**，单推史尔特尔。
 
-## 🛠️ 关于本站
+平时喜欢折腾点小东西——自己写的小工具、脚本，还有家里那台老 NAS 的各种玩法。写博客主要是为了把踩过的坑记下来，免得下次再踩一遍；顺便也当个存档，隔两年回头看还挺有意思。
 
-这个网站使用 **Astro** 框架构建，采用了 [Firefly](https://github.com/CuteLeaf/Firefly) 模板，Firefly 是基于 [Fuwari](https://github.com/saicaca/fuwari) 的二次开发。
+## 在折腾什么
 
-**Firefly** 是一款基于 Astro 框架和 Fuwari 模板开发的清新美观且现代化个人博客主题模板，专为技术爱好者和内容创作者设计。该主题融合了现代 Web 技术栈，提供了丰富的功能模块和高度可定制的界面，让您能够轻松打造出专业且美观的个人博客网站。
+- **自制软件** —— 自己写的工具、脚本，解决一些琐碎但烦人的问题
+- **NAS** —— 小机器的玩法，系统怎么选、盘怎么挂、服务怎么跑
 
+## 关于本站
 
-**🖥️在线预览： [Firefly - Demo site](https://firefly.cuteleaf.cn/)**
+本站是一个静态博客，用 [Astro](https://astro.build) 构建，主题是 [Firefly](https://github.com/CuteLeaf/Firefly)（基于 [Fuwari](https://github.com/saicaca/fuwari) 二次开发）。
 
-**📝Firefly使用文档： [https://docs-firefly.cuteleaf.cn](https://docs-firefly.cuteleaf.cn/)**
+运行环境没什么讲究：
 
-**⭐Firefly开源地址：[https://github.com/CuteLeaf/Firefly](https://github.com/CuteLeaf/Firefly)** 
+| 项目 | 配置 |
+|---|---|
+| 硬件 | 玩客云 S805（4 核 ARMv7、1 GB 内存） |
+| 系统 | Armbian（Debian 12）+ CasaOS |
+| 存储 | 16 GB U 盘挂载为数据盘 |
+| Web | nginx，监听 8080 |
 
-**⭐Fuwari开源地址：[https://github.com/saicaca/fuwari](https://github.com/saicaca/fuwari)**
-
-::github{repo="CuteLeaf/Firefly"}
-
-::github{repo="saicaca/fuwari"}
+文章源码托管在 GitHub，构建在电脑上完成，产物同步到 NAS。之所以不在 NAS 上直接构建，是因为这机器是 32 位 ARM，主题依赖的搜索索引工具没有对应平台的二进制。折腾过程写在[第一篇文章](/posts/wo-de-di-yi-pian-bo-ke/)里了。
 
 ---
 
-*感谢你的来访！希望在这里能找到对你有用的内容！*
-
+*感谢来访，希望能找到对你有用的东西。*

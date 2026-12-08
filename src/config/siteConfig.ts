@@ -10,21 +10,21 @@ const SITE_LANG = resolveSiteLang("zh_CN");
 const pages = resolvePageToggles({
 	// ── 社交 (Social) ──────────────────────────────────
 
-	// 友链页面开关
-	friends: true,
-	// 留言板页面开关，需要配置评论系统
-	guestbook: true,
+	// 友链页面开关（暂无友链数据，先关闭）
+	friends: false,
+	// 留言板页面开关，需要配置评论系统（当前评论未启用，先关闭）
+	guestbook: false,
 
 	// ── 我的 (My) ──────────────────────────────────
 
-	// 动态页面开关
-	dynamic: true,
-	// 项目展示页开关
-	projects: true,
-	// 相册页面开关
-	gallery: true,
-	// 书签导航页面开关
-	booknav: true,
+	// 动态页面开关（暂无动态内容，先关闭）
+	dynamic: false,
+	// 项目展示页开关（暂无项目，先关闭）
+	projects: false,
+	// 相册页面开关（暂无相册，先关闭）
+	gallery: false,
+	// 书签导航页面开关（演示数据已清理，先关闭）
+	booknav: false,
 	// 哔哩哔哩追番页面开关
 	bilibili: false,
 	// 番组计划页面开关
@@ -36,8 +36,8 @@ const pages = resolvePageToggles({
 
 	// ── 关于 (About) ──────────────────────────────────
 
-	// 打赏页面开关
-	sponsor: true,
+	// 打赏页面开关（暂未配置，先关闭）
+	sponsor: false,
 });
 
 export const siteConfig: SiteConfig = {
