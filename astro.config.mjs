@@ -69,9 +69,13 @@ const adapter = process.env.CF_WORKERS
 
 // https://astro.build/config
 export default defineConfig({
-	site: siteConfig.site_url,
+	// site / base 支持环境变量覆盖：
+	//   本地与 NAS 部署（默认）: base="/", site=http://192.168.3.194:8080
+	//   GitHub Pages 项目页  : BLOG_BASE=/Firefly BLOG_SITE=https://zhenxing97.github.io/Firefly
+	//   绑定自有域名之后      : BLOG_BASE=/ BLOG_SITE=https://你的域名
+	site: process.env.BLOG_SITE || siteConfig.site_url,
 
-	base: "/",
+	base: process.env.BLOG_BASE || "/",
 	trailingSlash: "always",
 
 	// 字体配置 - 只加载实际使用的字体，跳过未引用的以加快构建
