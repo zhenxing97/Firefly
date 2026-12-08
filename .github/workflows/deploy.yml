@@ -16,38 +16,54 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
+# ── 部署路径配置 ──────────────────────────────────────────────
+# GitHub Pages 项目页（仓库名 Firefly）会部署在 /Firefly/ 子路径下，
+# 所以 base 必须带前缀，否则所有 CSS/JS 会 404。
+#
+# 将来绑定自有域名时，只改这两行即可（域名绑定的是站点根路径）：
+#   BLOG_BASE: /
+#   BLOG_SITE: https://你的域名
+#
+# 这两项由 astro.config.mjs 读取，站点端不需要改任何代码。
+env:
+  BLOG_BASE: /Firefly
+  BLOG_SITE: https://zhenxing97.github.io/Firefly
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      
+
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: '24' # LTS
-          
+          node-version: '22.23.5' # 与本地验证环境一致（engines 要求 >=22.23.4）
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
         with:
           # 版本取自 package.json 的 packageManager 字段，避免多处维护
           run_install: false
-          
+
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
-      
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
       - name: Build site
         run: pnpm run build
 
       - name: Create .nojekyll file
         run: touch dist/.nojekyll
-      
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: dist  # Astro默认构建输出目录
-          include-hidden-files: true  # Keep .nojekyll (excluded by default since v4)
+          path: dist # Astro 默认构建输出目录
+          include-hidden-files: true # 保留 .nojekyll（v4 起默认排除隐藏文件）
 
   deploy:
     environment:

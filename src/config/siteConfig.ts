@@ -47,8 +47,11 @@ export const siteConfig: SiteConfig = {
 	// 站点副标题
 	subtitle: "单推史尔特尔",
 
-	// 站点 URL
-	site_url: "http://192.168.3.194:8080",
+	// 站点 URL（对外发布地址）
+	// 这是站点的规范地址，会被写入 canonical / og:url / RSS / sitemap。
+	// 局域网预览（http://192.168.3.194:8080）只是临时入口，不作为规范地址。
+	// 绑定自有域名后，改这一行即可。
+	site_url: "https://zhenxing97.github.io/Firefly",
 
 	// 站点描述
 	description:

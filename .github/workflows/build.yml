@@ -1,10 +1,10 @@
 name: Build and Check
 
+# 说明：这是主题上游的 CI（astro check + Playwright 代码块测试），面向主题开发者。
+# 本博客已清理演示文章，而其中的 Playwright 用例依赖这些文章，自动触发会持续失败。
+# 因此改为仅手动触发；需要时可在 Actions 页面手动 Run workflow。
 on:
-  push:
-    branches: [ master ] # Adjust branches as needed
-  pull_request:
-    branches: [ master ] # Adjust branches as needed
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

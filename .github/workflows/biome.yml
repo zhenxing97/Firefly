@@ -1,10 +1,9 @@
 name: Code quality
 
+# 说明：主题上游的代码风格检查，面向主题开发者维护使用。
+# 个人博客不需要每次 push 都跑，改为仅手动触发。
 on:
-  push:
-    branches: [ master ] # Adjust branches as needed
-  pull_request:
-    branches: [ master ] # Adjust branches as needed
+  workflow_dispatch:
 
 jobs:
   quality:
