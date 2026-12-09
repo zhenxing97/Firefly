@@ -2,7 +2,11 @@ import sharp from "sharp";
 import fs from "node:fs";
 import path from "node:path";
 
-const ART = "C:/Users/ZhenXing/Downloads/莱万汀_官方立绘";
+// 原图归档位置：NAS `192.168.3.194:/mnt/blog/_archive/莱万汀_官方立绘`（2026-12-09 归档，23 个文件 49.2 MB）
+// 本地 Downloads 下的副本已清理。重新生成壁纸前，先从 NAS 取回原图，
+// 或用环境变量指定路径：ART_DIR="D:/somewhere/莱万汀_官方立绘" node scripts/make-artwork-v2.mjs
+const ART =
+	process.env.ART_DIR || "C:/Users/ZhenXing/Downloads/莱万汀_官方立绘";
 const IMG = "src/assets/images";
 const D = path.join(IMG, "DesktopWallpaper");
 const M = path.join(IMG, "MobileWallpaper");
