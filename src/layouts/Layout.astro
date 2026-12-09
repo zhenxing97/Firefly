@@ -560,17 +560,17 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
     <!-- 页面顶部渐变高光效果 - 只在full和semifull模式下显示 -->
     {shouldShowTopHighlight && <div class="top-gradient-highlight" />}
     <ConfigCarrier />
-    <MusicManager />
+    {/* outchain 模式下播放器是外部 iframe，主题自带的播放器运行时不需要加载 */}
+    {musicPlayerConfig.mode !== "outchain" && <MusicManager />}
     <slot />
 
     <!-- 播放器视图脚本：必须在 <slot /> 之后（解析到它时所有 widget 的 DOM 要已存在），
          且在 MusicManager 之后（swup 重跑按文档顺序，window.__fireflyMusic 得先就位） -->
-    {(musicPlayerConfig.showInNavbar || musicPlayerConfig.showInSidebar !== false) && (
-      <MusicPlayerView />
-    )}
+    {musicPlayerConfig.mode !== "outchain" &&
+      (musicPlayerConfig.showInNavbar || musicPlayerConfig.showInSidebar !== false) && <MusicPlayerView />}
 
     <!-- 悬浮歌词：底部居中三行歌词条，移动端时为一行，播放时出现，可点右侧 X 关闭 -->
-    {musicPlayerConfig.showFloatingLyrics !== false && <FloatingLyrics />}
+    {musicPlayerConfig.mode !== "outchain" && musicPlayerConfig.showFloatingLyrics !== false && <FloatingLyrics />}
 
 
     <!-- Sakura Effect -->

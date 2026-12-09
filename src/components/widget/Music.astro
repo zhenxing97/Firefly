@@ -16,10 +16,41 @@ const { class: className, style, widgetConfig } = Astro.props;
 const widgetId = `music-widget-${Math.random().toString(36).substring(2, 9)}`;
 
 const showTitle = widgetConfig?.showTitle !== false;
+
+// outchain 模式：改用网易云官方外链播放器 iframe
+// 音频由网易云侧提供，本站不存储、不分发任何音频文件
+const oc = musicPlayerConfig.outchain;
+const useOutchain = musicPlayerConfig.mode === "outchain" && !!oc?.id;
+const ocHeight = oc?.height ?? 86;
+const ocSrc = useOutchain
+	? `//music.163.com/outchain/player?type=${oc?.type ?? 2}&id=${oc?.id}&auto=${oc?.auto ?? 0}&height=${Math.max(ocHeight - 20, 32)}`
+	: "";
 ---
 
 {musicPlayerConfig.showInSidebar !== false && (
 	<WidgetLayout id={`${widgetId}-layout`} class={className} style={style} name={i18n(I18nKey.music)} showTitle={showTitle}>
-		<MusicPlayer id={widgetId} />
+		{useOutchain ? (
+			<div class="music-outchain">
+				<iframe
+					frameborder="no"
+					border="0"
+					marginwidth="0"
+					marginheight="0"
+					width="100%"
+					height={ocHeight}
+					src={ocSrc}
+					title="网易云音乐官方播放器"
+					loading="lazy"
+					allow="autoplay"
+				/>
+				{oc?.showCredit !== false && (
+					<p class="mt-2 text-xs leading-snug opacity-60">
+						BGM © Hypergryph / 铁痕电台-MSR，经网易云音乐官方外链播放
+					</p>
+				)}
+			</div>
+		) : (
+			<MusicPlayer id={widgetId} />
+		)}
 	</WidgetLayout>
 )}

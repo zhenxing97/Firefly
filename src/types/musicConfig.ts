@@ -1,7 +1,10 @@
 // 音乐播放器配置
 export type MusicPlayerConfig = {
-	// 使用方式：'meting' 或 'local'
-	mode?: "meting" | "local"; // "meting" 使用 Meting API，"local" 使用本地音乐列表
+	// 使用方式：'meting' / 'local' / 'outchain'
+	// "meting"   用 Meting API 拉取第三方平台曲目
+	// "local"    用本地音乐列表（需要在 public 下存放音频文件，注意版权）
+	// "outchain" 用网易云官方外链播放器 iframe，音频在网易云侧播放，本站不存任何音频
+	mode?: "meting" | "local" | "outchain";
 
 	// 默认音量 (0-1)
 	volume?: number;
@@ -40,6 +43,21 @@ export type MusicPlayerConfig = {
 
 		// 备用 API 配置（当主 API 失败时使用）
 		fallbackApis?: string[];
+	};
+
+	// 网易云官方外链播放器配置（当 mode 为 'outchain' 时使用）
+	// 播放行为发生在网易云，本站只嵌一个 iframe，不存储、不分发音频文件
+	outchain?: {
+		// 1=歌单, 2=单曲（网易云 outchain 实际支持情况以官方为准）
+		type?: 1 | 2;
+		// 歌曲或歌单 ID
+		id?: string;
+		// 播放器高度（px），单曲建议 86
+		height?: number;
+		// 0=不自动播放；浏览器普遍拦截有声自动播放，建议保持 0
+		auto?: 0 | 1;
+		// 是否在播放器下方显示版权署名
+		showCredit?: boolean;
 	};
 
 	// 本地音乐配置（当 mode 为 'local' 时使用）
