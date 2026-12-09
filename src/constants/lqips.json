@@ -5,11 +5,14 @@
   "public:assets/images/sponsor/wechat.png": "d5d5d5dad9d7dbd8cf",
   "public:assets/images/sponsor/alipay.png": "8ebbde91bedf93c0e0",
   "public:assets/images/ad/ad1.webp": "a1b8b68a8e918c8f93",
-  "src:assets/images/MobileWallpaper/laevatein-banner.avif": "926d6a7f5c5b644747",
-  "src:assets/images/DesktopWallpaper/laevatein-banner.avif": "976f6b8a65637b5a57",
   "src:content/posts/images/image-viewer/solid-bg.jpg": "f5f6f7f7f8fadee1e7",
   "src:content/posts/images/image-viewer/shade-fix.jpg": "f8f9f9fafafceff1f5",
   "src:content/posts/images/image-viewer/menu-fix.jpg": "e5dccde9dfd0ede2d5",
   "src:content/posts/images/image-viewer/liquid-vs-frost.jpg": "d2bedad3c6efdcd1f2",
-  "src:content/posts/images/image-viewer/hero.jpg": "e8f0f6edf3f8eaeff4"
+  "src:content/posts/images/image-viewer/hero.jpg": "e8f0f6edf3f8eaeff4",
+  "src:assets/images/MobileWallpaper/laevatein-m2.avif": "4f2f2b3c1e193b2827",
+  "src:assets/images/MobileWallpaper/laevatein-m1.avif": "926d6a7f5c5b644747",
+  "src:assets/images/DesktopWallpaper/laevatein-03.avif": "bb8f84b89a8e6c3d35",
+  "src:assets/images/DesktopWallpaper/laevatein-02.avif": "875559c57465965554",
+  "src:assets/images/DesktopWallpaper/laevatein-01.avif": "976f6b8a65637b5a57"
 }
