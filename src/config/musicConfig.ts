@@ -3,8 +3,8 @@ import type { MusicPlayerConfig } from "../types/musicConfig";
 // 音乐播放器配置
 export const musicPlayerConfig: MusicPlayerConfig = {
 	// 是否在导航栏显示音乐播放器入口
-	// outchain 模式下播放器是 iframe，放进导航栏浮层体验不好，故关闭
-	showInNavbar: false,
+	// outchain 模式下导航栏浮层是加宽的 iframe 面板，可正常使用
+	showInNavbar: true,
 
 	// 是否在侧边栏显示音乐播放器组件
 	showInSidebar: true,
@@ -26,13 +26,15 @@ export const musicPlayerConfig: MusicPlayerConfig = {
 	showFloatingLyrics: false,
 
 	// 网易云官方外链播放器配置
-	// 曲目来自《明日方舟：终末地》「向渊行 OST」（厂牌：铁痕电台-MSR）
-	// 换成别的曲子：把 id 改成网易云对应歌曲的 id 即可
+	// type：0=歌单 1=专辑 2=单曲（取自官方 player 脚本的类型映射）
+	// 当前用 type=1 播整张《向渊行 OST》，30 首连放，相当于一个歌单
 	outchain: {
-		type: 2,
-		// 守心枢 — 终末地·向渊行 OST
-		id: "3412016929",
-		height: 86,
+		// 1 = 专辑播放器（带曲目列表）
+		type: 1,
+		// 389263178 — 《向渊行 OST》，厂牌：铁痕电台-MSR，共 30 首
+		id: "389263178",
+		// 专辑/歌单播放器建议 430；单曲用 86
+		height: 430,
 		// 浏览器普遍拦截有声自动播放，保持 0，让访客自己点播放
 		auto: 0,
 		showCredit: true,

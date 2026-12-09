@@ -7,6 +7,7 @@ import DisplaySettings from "@/components/controls/DisplaySettingsIntegrated.sve
 import LightDarkSwitch from "@/components/controls/LightDarkSwitch.svelte";
 import Search from "@/components/controls/Search.svelte";
 import MusicPlayer from "@/components/features/MusicPlayer.astro";
+import MusicOutchainPlayer from "@/components/features/MusicOutchainPlayer.astro";
 import {
 	backgroundWallpaper,
 	displaySettingsConfig,
@@ -234,8 +235,8 @@ const logoVariants = await Promise.all(
             </div>
         </div>
         {musicPlayerConfig.showInNavbar && (
-            <div id="music-nav-panel" class="float-panel float-panel-closed absolute transition-all right-16 p-2 pt-4.5 w-80 z-50" data-floating-panel data-floating-panel-trigger="music-player-switch" inert aria-hidden="true">
-                <MusicPlayer />
+            <div id="music-nav-panel" class={`float-panel float-panel-closed absolute transition-all right-16 p-2 pt-4.5 z-50 max-w-[calc(100vw-2rem)] ${musicPlayerConfig.mode === "outchain" ? "w-[352px]" : "w-80"}`} data-floating-panel data-floating-panel-trigger="music-player-switch" inert aria-hidden="true">
+                {musicPlayerConfig.mode === "outchain" && musicPlayerConfig.outchain?.id ? <MusicOutchainPlayer /> : <MusicPlayer />}
             </div>
         )}
         {isDisplaySettingsEnabled && <DisplaySettings client:load></DisplaySettings>}

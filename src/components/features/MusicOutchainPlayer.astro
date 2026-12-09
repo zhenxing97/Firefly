@@ -1,0 +1,30 @@
+---
+import { musicPlayerConfig } from "@/config/musicConfig";
+
+// 网易云官方外链播放器（outchain）
+// 音频在网易云侧播放，本站不存储、不分发任何音频文件
+// 类型映射（据官方 player 脚本）：0=歌单 1=专辑 2=单曲 3=电台节目
+const oc = musicPlayerConfig.outchain;
+const height = oc?.height ?? 86;
+const src = `//music.163.com/outchain/player?type=${oc?.type ?? 2}&id=${oc?.id ?? ""}&auto=${oc?.auto ?? 0}&height=${Math.max(height - 20, 32)}`;
+---
+
+<div class="music-outchain">
+	<iframe
+		frameborder="no"
+		border="0"
+		marginwidth="0"
+		marginheight="0"
+		width="100%"
+		height={height}
+		src={src}
+		title="网易云音乐官方播放器"
+		loading="lazy"
+		allow="autoplay"
+	/>
+	{oc?.showCredit !== false && (
+		<p class="mt-2 text-xs leading-snug opacity-60">
+			BGM © Hypergryph / 铁痕电台-MSR，经网易云音乐官方外链播放
+		</p>
+	)}
+</div>
