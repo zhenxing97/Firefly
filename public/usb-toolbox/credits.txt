@@ -1,0 +1,44 @@
+﻿U 盘工具箱 - 第三方组件声明
+================================
+
+本软件在运行或分发时包含以下第三方组件，其版权归各自作者所有，并遵循各自的许可证：
+
+1. Python（CPython）
+   许可证：Python Software Foundation License Version 2
+   项目主页：https://www.python.org/
+   说明：PyInstaller 打包产物中包含 Python 解释器运行时。
+
+2. PySide6 / Qt for Python（Qt 6）
+   许可证：LGPLv3 / GPLv3（另有商业许可）
+   项目主页：https://www.qt.io/qt-for-python
+   说明：界面基于 PySide6-Essentials（QtCore / QtGui / QtWidgets）构建，动态链接 Qt 库。
+   本软件未修改 Qt / PySide6 本身。
+
+3. fat32format（大容量 FAT32 格式化引擎）
+   原始版本：Tom Thornhill / Ridgecrop Consultants，版本 1.07，GPL
+   本程序使用的修改版本来源：https://github.com/RobinGeuze/rpi-imager/tree/qml/src/dependencies/fat32format
+   （基于 0xbadfca11 的修改版，包含 1MiB 对齐与严格盘符校验等改动）
+   许可证：GNU General Public License（GPL）
+   说明：随程序分发的 bin\fat32format.exe 由上述公开源码使用 Zig 0.13（x86_64-windows-gnu）编译生成；
+   相对上游的改动为：移除内部对设备路径调用 SetVolumeLabelA 的步骤，卷标统一由宿主程序通过 SetVolumeLabelW 设置（支持 Unicode 卷标并避免成功的格式化被误报为失败）。
+   对应源码及许可证全文见随附的《fat32format-源码与许可证.zip》（安装目录与项目 vendor\fat32format 目录均提供）；如需要，可向分发者索取完整源码。
+   本程序仅在用户明确选择“容量大于 32GB 的 FAT32 格式化”时调用该组件。
+
+4. PyInstaller（仅构建期使用）
+   许可证：GPLv2 with bootloader exception
+   项目主页：https://pyinstaller.org/
+   说明：用于生成单文件便携版可执行程序。
+
+5. NSIS（仅构建期用于制作安装包）
+   许可证：zlib/libpng 风格许可
+   项目主页：https://nsis.sourceforge.io/
+
+6. Pillow（仅构建期用于生成应用图标）
+   许可证：MIT-CMU License
+   项目主页：https://python-pillow.org/
+
+7. Zig（仅构建期用于编译 fat32format）
+   许可证：MIT
+   项目主页：https://ziglang.org/
+
+免责声明：上述组件按其各自许可证“按现状”提供，不附带任何明示或默示担保。完整许可证文本请参见各项目官方发布。
