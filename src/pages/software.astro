@@ -39,13 +39,11 @@ const screenshots = [
 const apk = url("/suixing/suixing-1.1.25.apk");
 ---
 <MainGridLayout title="我的软件" description="我开发的应用、安装包与开发手记。">
-	<section class="software card-base text-90">
+	<section class="software text-90">
 		<h1>我的软件</h1>
-		<nav aria-label="软件列表" class="actions">
-			<a class="story" href="#usb-toolbox">U 盘工具箱</a>
-			<a class="story" href="#suixing">随行音乐</a>
-		</nav>
-		<article id="usb-toolbox">
+		<details class="card-base" name="apps" id="usb-toolbox">
+			<summary>
+			<div>
 			<header>
 				<img class="app-icon" src={url("/usb-toolbox/icon.png")} width="84" height="84" alt="U 盘工具箱图标" />
 				<div>
@@ -53,6 +51,12 @@ const apk = url("/suixing/suixing-1.1.25.apk");
 					<p class="meta">Windows 10 / 11 · 64 位 · v1.0.0</p>
 				</div>
 			</header>
+				<p class="blurb">把 U 盘文件备份成 ZIP，支持大容量 FAT32 格式化、改卷标和安全弹出。</p>
+				<span class="toggle"><span>查看介绍与下载 ↓</span><span>收起介绍 ↑</span></span>
+			</div>
+			<Image class="cover" src={usb02} width={640} alt="软件界面预览" format="webp" />
+			</summary>
+			<div class="body">
 			<p class="intro">给车机准备一只大容量 U 盘，想用 FAT32，又怕漏掉旧文件？插入 U 盘后，先按盘符、容量和型号认准设备，再把文件和空文件夹打包成桌面上的 ZIP。整个过程在本机完成，无需安装或联网。</p>
 			<p class="intro">支持将超过 32 GB 的 U 盘格式化为 FAT32，也可选择 exFAT 或 NTFS。只想给盘改名，直接点「修改卷标」就能保留原有文件。用完点「弹出 U 盘」，遇到文件占用会先提示。</p>
 			<div class="actions">
@@ -60,6 +64,17 @@ const apk = url("/suixing/suixing-1.1.25.apk");
 				<a class="story" href={url("/posts/usb-toolbox/")}>使用说明与开发记录 →</a>
 			</div>
 			<p class="note">启动时需要管理员权限。<strong>格式化会清空所选 U 盘。</strong>请先检查备份跳过项，确认重要文件可读。强制弹出可能丢失尚未写入的数据。</p>
+			<h3>扫码下载便携版</h3>
+			<p class="note">扫码或点击图片，任选一种下载方式。请在 Windows 电脑上运行。</p>
+			<div class="codes">
+				<a href={url("/usb-toolbox/usb-toolbox-1.0.0.exe")} download="U盘工具箱_v1.0.0_便携版.exe" data-no-swup>
+					<img loading="lazy" src={url("/usb-toolbox/direct.png")} width="1146" height="1289" alt="本站下载二维码" />本站直连 · EXE
+				</a>
+				<a href="https://pan.quark.cn/s/1e6096617567" target="_blank" rel="noopener noreferrer" data-no-swup>
+					<img loading="lazy" src={url("/usb-toolbox/quark.png")} width="1146" height="1289" alt="夸克网盘二维码" />打开夸克网盘 ↗
+				</a>
+			</div>
+			<h3>操作界面</h3>
 			<div class="shots controls usb-gallery">
 				{usbShots.map(({ src, label }, i) => (
 					<figure>
@@ -70,8 +85,12 @@ const apk = url("/suixing/suixing-1.1.25.apk");
 					</figure>
 				))}
 			</div>
-		</article>
-		<article id="suixing">
+			<button type="button" class="close-app">收起介绍 ↑</button>
+			</div>
+		</details>
+		<details class="card-base" name="apps" id="suixing">
+			<summary>
+			<div>
 			<header>
 				<img class="app-icon" src={url("/suixing/icon.png")} width="84" height="84" alt="随行音乐图标" />
 				<div>
@@ -79,6 +98,12 @@ const apk = url("/suixing/suixing-1.1.25.apk");
 					<p class="meta">Android 车机 · v1.1.25</p>
 				</div>
 			</header>
+				<p class="blurb">QQ 音乐和网易云音乐同时登录，支持分屏大字歌词、动态壁纸和随速音量。</p>
+				<span class="toggle"><span>查看介绍与下载 ↓</span><span>收起介绍 ↑</span></span>
+			</div>
+			<Image class="cover" src={player} width={640} alt="软件界面预览" format="webp" />
+			</summary>
+			<div class="body">
 			<p class="intro"><strong>QQ 音乐和网易云音乐可以同时登录。</strong>两边的收藏和播放历史各自保留。全屏时看专辑封面映在暖色渐变里，给地图让出空间后，换成大字歌词。连歌词字号、壁纸取景和下滑手势，都能按自己的习惯来。</p>
 			<div class="actions">
 				<a class="download" href={apk} download="随行音乐-1.1.25.apk" data-no-swup>
@@ -108,21 +133,60 @@ const apk = url("/suixing/suixing-1.1.25.apk");
 					</figure>
 				))}
 			</div>
-		</article>
+			<button type="button" class="close-app">收起介绍 ↑</button>
+			</div>
+		</details>
 	</section>
+	<script>
+		function openLinkedApp() {
+			const app = document.getElementById(location.hash.slice(1));
+			if (app instanceof HTMLDetailsElement && app.matches(".software details")) {
+				app.open = true;
+				app.scrollIntoView({ block: "start" });
+			}
+		}
+		openLinkedApp();
+		window.addEventListener("hashchange", openLinkedApp);
+		document.addEventListener("swup:page:view", openLinkedApp);
+		document.addEventListener("click", (event) => {
+			if (!(event.target instanceof Element)) return;
+			const item = event.target.closest(".software .close-app")?.closest("details");
+			if (!item) return;
+			item.open = false;
+			item.querySelector("summary")?.focus({ preventScroll: true });
+			item.scrollIntoView({ block: "start" });
+		});
+	</script>
 </MainGridLayout>
 <style>
-	article { scroll-margin-top:6rem; padding-top:2rem; }
-	article + article { margin-top:2rem; border-top:1px solid var(--line-divider-color); }
+	details { scroll-margin-top:6rem; margin-bottom:1rem; border-radius:var(--radius-large); --pad:clamp(16px,3vw,28px); }
+	summary { display:grid; grid-template-columns:minmax(0,1fr) 32%; gap:1.25rem; align-items:center; padding:var(--pad); cursor:pointer; list-style:none; }
+	summary::-webkit-details-marker { display:none; }
+	summary:focus-visible { outline:2px solid var(--primary); outline-offset:-4px; }
+	.cover { width:100%; height:100%; max-height:210px; object-fit:cover; border-radius:14px; }
+	.blurb { line-height:1.65; margin:.8rem 0; }
+	.toggle,.close-app { display:inline-flex; background:var(--btn-regular-bg); color:var(--btn-content); border-radius:1.5rem; font-size:.9rem; padding:.4rem .9rem; font-weight:600; }
+	summary:hover h2 { color:var(--primary); }
+	.toggle span:last-child,details[open] .toggle span:first-child { display:none; }
+	details[open] .toggle span:last-child { display:inline; }
+	.body { margin:0 var(--pad); padding-bottom:var(--pad); border-top:1px solid var(--line-divider-color); }
+	.codes { display:grid; grid-template-columns:repeat(2,minmax(0,205px)); gap:1rem; justify-content:center; }
+	.codes a { text-align:center; color:var(--btn-content); font-weight:600; font-size:.9rem; }
+	.codes img { display:block; width:100%; height:auto; background:white; border-radius:12px; margin-bottom:.6rem; }
+	.close-app { display:block; margin:1.5rem auto 0; }
+	@media(max-width:600px) {
+		summary { grid-template-columns:1fr; gap:.8rem; }
+		.cover { height:125px; }
+		.codes { grid-template-columns:minmax(0,210px); }
+	}
 	.usb-gallery a { background:var(--btn-regular-bg); aspect-ratio: 3 / 2; }
 	.usb-gallery a img { height:100%; object-fit:contain; }
 	.usb-gallery figcaption { margin-top:.45rem; }
-	.software { padding: clamp(18px,4vw,40px); border-radius: var(--radius-large); }
 	h1,h2 { font-weight: 750; line-height: 1.3; }
 	h1 { font-size: 1.8rem; margin-bottom: 1.5rem; }
 	header,.actions,.actions a { display:flex; align-items:center; gap:1rem; }
-	.app-icon { border-radius: 23%; width: clamp(64px,10vw,84px); }
-	h2 { font-size:1.55rem; }
+	.app-icon { border-radius: 23%; width: 48px; }
+	h2 { font-size:1.35rem; }
 	.meta,.note { opacity:.8; font-size:.94rem; margin-top:.45rem; }
 	.intro { line-height:1.85; margin:1.2rem 0; }
 	.actions { flex-wrap:wrap; gap:.75rem; }
