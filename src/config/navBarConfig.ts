@@ -36,6 +36,12 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		],
 	});
 
+	links.push({
+		name: "我的软件",
+		url: "/software/",
+		icon: "material-symbols:apps",
+	});
+
 	//社交及其子菜单
 	links.push({
 		name: "社交",

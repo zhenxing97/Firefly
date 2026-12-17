@@ -1,0 +1,68 @@
+---
+import { Image } from "astro:assets";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import { url } from "@/utils/url-utils";
+import player from "../content/posts/images/suixing/car2560.png";
+import queue from "../content/posts/images/suixing/carQueue.png";
+import settings from "../content/posts/images/suixing/settings20.png";
+
+const screenshots = [
+	{ src: player, label: "全屏播放 · 同步歌词" },
+	{ src: queue, label: "播放队列" },
+	{ src: settings, label: "外观与壁纸" },
+];
+const apk = url("/suixing/suixing-1.1.21.apk");
+---
+<MainGridLayout title="我的软件" description="我开发的应用、安装包与开发手记。">
+	<section class="software card-base text-90">
+		<h1>我的软件</h1>
+		<article>
+			<header>
+				<img class="app-icon" src={url("/suixing/icon.png")} width="84" height="84" alt="随行音乐图标" />
+				<div>
+					<h2>随行音乐</h2>
+					<p class="meta">Android 车机 · v1.1.21</p>
+				</div>
+			</header>
+			<p class="intro">下次上车，接着听昨天的歌单。随行音乐会记住歌曲、播放进度和队列，和地图分屏时也能看歌词、切换歌曲。</p>
+			<div class="actions">
+				<a class="download" href={apk} download="随行音乐-1.1.21.apk" data-no-swup>
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+					下载 APK · 5.07 MiB
+				</a>
+				<a class="story" href={url("/posts/suixing-music/")}>阅读开发手记 <span aria-hidden="true">→</span></a>
+			</div>
+			<p class="note">请停车后再安装和设置。下方为开发预览截图，点击可查看原图。</p>
+			<div class="shots">
+				{screenshots.map(({ src, label }, i) => (
+					<a href={src.src} target="_blank" rel="noopener" data-no-swup>
+						<Image src={src} alt={"随行音乐 · " + label} width={i ? 760 : 1440} loading={i ? "lazy" : "eager"} format="webp" quality={86} />
+						<span>{label}</span>
+					</a>
+				))}
+			</div>
+		</article>
+	</section>
+</MainGridLayout>
+<style>
+	.software { padding: clamp(18px,4vw,40px); border-radius: var(--radius-large); }
+	h1,h2 { font-weight: 750; line-height: 1.3; }
+	h1 { font-size: 1.8rem; margin-bottom: 1.5rem; }
+	header,.actions,.actions a { display:flex; align-items:center; gap:1rem; }
+	.app-icon { border-radius: 23%; width: clamp(64px,10vw,84px); }
+	h2 { font-size:1.55rem; }
+	.meta,.note { opacity:.8; font-size:.94rem; margin-top:.45rem; }
+	.intro { line-height:1.85; margin:1.2rem 0; }
+	.actions { flex-wrap:wrap; gap:.75rem; }
+	.actions a { padding:.8rem 1.25rem; border-radius:14px; font-weight:650; gap:.5rem; justify-content:center; }
+	.download { color:white; background:#12695f; }
+	.story { background:var(--btn-regular-bg); color:var(--btn-content); }
+	.actions a:hover { filter:brightness(1.12); }
+	.note { margin:1rem 0 1.4rem; }
+	.shots { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:1rem; }
+	.shots a { position:relative; overflow:hidden; border-radius:14px; }
+	.shots a:first-child { grid-column:1/-1; }
+	.shots img { width:100%; height:auto; display:block; }
+	.shots span { position:absolute; left:.6rem; bottom:.6rem; padding:.25rem .65rem; border-radius:10px; background:#101826dc; color:white; font-size:.85rem; }
+	@media(max-width:600px) { .actions a { width:100%; } .shots { grid-template-columns:1fr; } }
+</style>
