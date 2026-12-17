@@ -561,7 +561,7 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
     {shouldShowTopHighlight && <div class="top-gradient-highlight" />}
     <ConfigCarrier />
     {/* outchain 模式下播放器是外部 iframe，主题自带的播放器运行时不需要加载 */}
-    {musicPlayerConfig.mode !== "outchain" && <MusicManager />}
+    {musicPlayerConfig.mode !== "outchain" && (musicPlayerConfig.showInNavbar || musicPlayerConfig.showInSidebar !== false) && <MusicManager />}
     <slot />
 
     <!-- 播放器视图脚本：必须在 <slot /> 之后（解析到它时所有 widget 的 DOM 要已存在），

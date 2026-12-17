@@ -4,14 +4,23 @@ import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import { url } from "@/utils/url-utils";
 import player from "../content/posts/images/suixing/car2560.png";
 import queue from "../content/posts/images/suixing/carQueue.png";
-import settings from "../content/posts/images/suixing/settings20.png";
+import account from "../content/posts/images/suixing/account25.png";
+import layout from "../content/posts/images/suixing/layout25.png";
+import wall from "../content/posts/images/suixing/wall25.png";
+import cache from "../content/posts/images/suixing/cache25.png";
+
+const controls = [
+	{ src: account, label: "账号与播放", description: "QQ 音乐和网易云音乐可同时登录，切换平台会停止当前播放。可选音质、启动自动续播，也能让音量随车速变化。" },
+	{ src: layout, label: "界面与操作", description: "按钮和歌词分开调大小。全屏用暖调渐变，分屏用沉浸大字，开启独立设置后会记住各自的布局。" },
+	{ src: wall, label: "背景与壁纸", description: "选一张内置动态壁纸，或导入照片、MP4。横竖屏分别取景，夜间还能跟随车机自动调暗。" },
+	{ src: cache, label: "网络与缓存", description: "信号差时自动重试，提前加载下一首可缩短切歌等待。两个平台共用 600 MB 音频缓存，清理时可保留喜欢的歌。" },
+];
 
 const screenshots = [
 	{ src: player, label: "全屏播放 · 同步歌词" },
 	{ src: queue, label: "播放队列" },
-	{ src: settings, label: "外观与壁纸" },
 ];
-const apk = url("/suixing/suixing-1.1.21.apk");
+const apk = url("/suixing/suixing-1.1.25.apk");
 ---
 <MainGridLayout title="我的软件" description="我开发的应用、安装包与开发手记。">
 	<section class="software card-base text-90">
@@ -21,24 +30,36 @@ const apk = url("/suixing/suixing-1.1.21.apk");
 				<img class="app-icon" src={url("/suixing/icon.png")} width="84" height="84" alt="随行音乐图标" />
 				<div>
 					<h2>随行音乐</h2>
-					<p class="meta">Android 车机 · v1.1.21</p>
+					<p class="meta">Android 车机 · v1.1.25</p>
 				</div>
 			</header>
-			<p class="intro">下次上车，接着听昨天的歌单。随行音乐会记住歌曲、播放进度和队列，和地图分屏时也能看歌词、切换歌曲。</p>
+			<p class="intro"><strong>QQ 音乐和网易云音乐可以同时登录。</strong>两边的收藏和播放历史各自保留。全屏时看专辑封面映在暖色渐变里，给地图让出空间后，换成大字歌词。连歌词字号、壁纸取景和下滑手势，都能按自己的习惯来。</p>
 			<div class="actions">
-				<a class="download" href={apk} download="随行音乐-1.1.21.apk" data-no-swup>
+				<a class="download" href={apk} download="随行音乐-1.1.25.apk" data-no-swup>
 					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-					下载 APK · 5.07 MiB
+					下载 APK · 5.08 MiB
 				</a>
+				<a class="story" href={url("/suixing/wallpapers")} data-no-swup>预览三款动态壁纸</a>
 				<a class="story" href={url("/posts/suixing-music/")}>阅读开发手记 <span aria-hidden="true">→</span></a>
 			</div>
 			<p class="note">请停车后再安装和设置。下方为开发预览截图，点击可查看原图。</p>
 			<div class="shots">
 				{screenshots.map(({ src, label }, i) => (
 					<a href={src.src} target="_blank" rel="noopener" data-no-swup>
-						<Image src={src} alt={"随行音乐 · " + label} width={i ? 760 : 1440} loading={i ? "lazy" : "eager"} format="webp" quality={86} />
+						<Image src={src} alt={"随行音乐 · " + label} width={1440} loading={i ? "lazy" : "eager"} format="webp" quality={86} />
 						<span>{label}</span>
 					</a>
+				))}
+			</div>
+			<h3>四组设置，按你的习惯来</h3>
+			<div class="shots controls">
+				{controls.map(({ src, label, description }) => (
+					<figure>
+						<a href={src.src} target="_blank" rel="noopener" data-no-swup>
+							<Image src={src} alt={label + "设置截图"} width={1080} loading="lazy" format="webp" quality={90} />
+						</a>
+						<figcaption><strong>{label}</strong>{description}</figcaption>
+					</figure>
 				))}
 			</div>
 		</article>
@@ -61,8 +82,12 @@ const apk = url("/suixing/suixing-1.1.21.apk");
 	.note { margin:1rem 0 1.4rem; }
 	.shots { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:1rem; }
 	.shots a { position:relative; overflow:hidden; border-radius:14px; }
-	.shots a:first-child { grid-column:1/-1; }
+	.shots a { grid-column:1/-1; }
 	.shots img { width:100%; height:auto; display:block; }
 	.shots span { position:absolute; left:.6rem; bottom:.6rem; padding:.25rem .65rem; border-radius:10px; background:#101826dc; color:white; font-size:.85rem; }
+	h3 { font-size:1.35rem; font-weight:700; margin:2rem 0 1rem; }
+	.controls a { display:block; }
+	figcaption { line-height:1.75; font-size:.96rem; }
+	figcaption strong { display:block; margin:.75rem 0 .25rem; font-size:1.1rem; color:var(--btn-content); }
 	@media(max-width:600px) { .actions a { width:100%; } .shots { grid-template-columns:1fr; } }
 </style>
