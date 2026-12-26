@@ -2,12 +2,11 @@
 import { Image } from "astro:assets";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import { url } from "@/utils/url-utils";
-import player from "../content/posts/images/suixing/car2560.png";
-import queue from "../content/posts/images/suixing/carQueue.png";
-import account from "../content/posts/images/suixing/account25.png";
-import layout from "../content/posts/images/suixing/layout25.png";
-import wall from "../content/posts/images/suixing/wall25.png";
-import cache from "../content/posts/images/suixing/cache25.png";
+import player from "../content/posts/images/suixing2/player.png";
+import covers from "../content/posts/images/suixing2/covers.png";
+import split from "../content/posts/images/suixing2/split.png";
+import scenes from "../content/posts/images/suixing2/scenes.png";
+import color from "../content/posts/images/suixing2/color.png";
 
 import usb02 from "../content/posts/images/usb-toolbox/02_main_two_drives.png";
 import usb04 from "../content/posts/images/usb-toolbox/04_backup_result.png";
@@ -26,17 +25,15 @@ const usbShots = [
 ];
 
 const controls = [
-	{ src: account, label: "账号与播放", description: "QQ 音乐和网易云音乐可同时登录，切换平台会停止当前播放。可选音质、启动自动续播，也能让音量随车速变化。" },
-	{ src: layout, label: "界面与操作", description: "按钮和歌词分开调大小。全屏用暖调渐变，分屏用沉浸大字，开启独立设置后会记住各自的布局。" },
-	{ src: wall, label: "背景与壁纸", description: "选一张内置动态壁纸，或导入照片、MP4。横竖屏分别取景，夜间还能跟随车机自动调暗。" },
-	{ src: cache, label: "网络与缓存", description: "信号差时自动重试，提前加载下一首可缩短切歌等待。两个平台共用 600 MB 音频缓存，清理时可保留喜欢的歌。" },
+	{ src: covers, label: "封面队列", description: "左右拨动封面，松手就能切歌。暂停时也可以翻找，选好后仍然保持安静。" },
+	{ src: split, label: "地图旁的歌词", description: "三分之一屏点封面切换队列与歌词，三分之二屏保留完整播放区。界面和歌词字号可以分开调。" },
+	{ src: scenes, label: "八款场景与沉浸模式", description: "从雨夜都市换到深海流光，点「沉浸」隐藏按钮和系统栏，只留下大字歌词和背景。" },
+	{ src: color, label: "前后排灯光联动", description: "兼容的宝莲灯可以跟随壁纸或专辑配色，随鼓点提亮。图为开发阶段的颜色校准界面。" },
 ];
-
 const screenshots = [
-	{ src: player, label: "全屏播放 · 同步歌词" },
-	{ src: queue, label: "播放队列" },
+	{ src: player, label: "深海流光 · 三分之二屏" },
 ];
-const apk = url("/suixing/suixing-1.1.25.apk");
+const apk = url("/suixing/suixing-2.23.apk");
 ---
 <MainGridLayout title="我的软件" description="我开发的应用、安装包与开发手记。">
 	<section class="software text-90">
@@ -92,26 +89,27 @@ const apk = url("/suixing/suixing-1.1.25.apk");
 			<summary>
 			<div>
 			<header>
-				<img class="app-icon" src={url("/suixing/icon.png")} width="84" height="84" alt="随行音乐图标" />
+				<img class="app-icon" src={url("/suixing/icon223.png")} width="84" height="84" alt="随行音乐图标" />
 				<div>
 					<h2>随行音乐</h2>
-					<p class="meta">Android 车机 · v1.1.25</p>
+					<p class="meta">Android 车机 · v2.23</p>
 				</div>
 			</header>
-				<p class="blurb">QQ 音乐和网易云音乐同时登录，支持分屏大字歌词、动态壁纸和随速音量。</p>
+				<p class="blurb">QQ 音乐和网易云音乐同时登录，用封面选歌，给导航留出空间。八款内置场景可搭配沉浸歌词和灯光联动。</p>
 				<span class="toggle"><span>查看介绍与下载 ↓</span><span>收起介绍 ↑</span></span>
 			</div>
 			<Image class="cover" src={player} width={640} alt="软件界面预览" format="webp" />
 			</summary>
 			<div class="body">
-			<p class="intro"><strong>QQ 音乐和网易云音乐可以同时登录。</strong>两边的收藏和播放历史各自保留。全屏时看专辑封面映在暖色渐变里，给地图让出空间后，换成大字歌词。连歌词字号、壁纸取景和下滑手势，都能按自己的习惯来。</p>
+			<p class="intro"><strong>随行音乐 2.23 是 2.0 系列的稳定收官版。</strong>出发前，扫码登录 QQ 音乐和网易云音乐，从自己的歌单里挑歌。导航时留三分之一屏看歌词，停好车再把整块屏幕交给「雨夜都市」。可播放曲目取决于平台授权和账号权益。</p>
 			<div class="actions">
-				<a class="download" href={apk} download="随行音乐-1.1.25.apk" data-no-swup>
+				<a class="download" href={apk} download="随行音乐-2.23.apk" data-no-swup>
 					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-					下载 APK · 5.08 MiB
+					下载 APK · 17.13 MiB
 				</a>
-				<a class="story" href={url("/suixing/wallpapers")} data-no-swup>预览三款动态壁纸</a>
-				<a class="story" href={url("/posts/suixing-music/")}>阅读开发手记 <span aria-hidden="true">→</span></a>
+				<a class="story" href={url("/suixing/wallpapers")} data-no-swup>预览三款经典壁纸</a>
+				<a class="story" href={url("/posts/suixing-2/")}>软件介绍</a>
+				<a class="story" href={url("/posts/suixing-2-dev/")}>开发复盘 <span aria-hidden="true">→</span></a>
 			</div>
 			<p class="note">请停车后再安装和设置。下方为开发预览截图，点击可查看原图。</p>
 			<div class="shots">
@@ -122,12 +120,12 @@ const apk = url("/suixing/suixing-1.1.25.apk");
 					</a>
 				))}
 			</div>
-			<h3>四组设置，按你的习惯来</h3>
+			<h3>从分屏听歌到灯光联动</h3>
 			<div class="shots controls">
 				{controls.map(({ src, label, description }) => (
 					<figure>
 						<a href={src.src} target="_blank" rel="noopener" data-no-swup>
-							<Image src={src} alt={label + "设置截图"} width={1080} loading="lazy" format="webp" quality={90} />
+							<Image src={src} alt={label + "截图"} width={1080} loading="lazy" format="webp" quality={90} />
 						</a>
 						<figcaption><strong>{label}</strong>{description}</figcaption>
 					</figure>
