@@ -2,6 +2,11 @@
 import { Image } from "astro:assets";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import { url } from "@/utils/url-utils";
+import stars from "../content/posts/images/suixing3/stars.jpg";
+import source from "../content/posts/images/suixing3/source.jpg";
+import portrait from "../content/posts/images/suixing3/portrait.jpg";
+import walls from "../content/posts/images/suixing3/walls.jpg";
+import classic from "../content/posts/images/suixing/car2560.png";
 import player from "../content/posts/images/suixing2/player.png";
 import covers from "../content/posts/images/suixing2/covers.png";
 import split from "../content/posts/images/suixing2/split.png";
@@ -89,18 +94,36 @@ const apk = url("/suixing/suixing-2.23.apk");
 			<summary>
 			<div>
 			<header>
-				<img class="app-icon" src={url("/suixing/icon223.png")} width="84" height="84" alt="随行音乐图标" />
+				<img class="app-icon" src={url("/suixing/icon310.png")} width="84" height="84" alt="随行音乐图标" />
 				<div>
 					<h2>随行音乐</h2>
-					<p class="meta">Android 车机 · v2.23</p>
+					<p class="meta">Android 车机 · v3.10 · 3.0 系列定档版</p>
 				</div>
 			</header>
-				<p class="blurb">QQ 音乐和网易云音乐同时登录，用封面选歌，给导航留出空间。八款内置场景可搭配沉浸歌词和灯光联动。</p>
+				<p class="blurb">QQ 音乐和网易云音乐同时登录，切歌三秒后自动回到大字歌词。十八款动态壁纸，进度条跟着鼓点亮起。</p>
 				<span class="toggle"><span>查看介绍与下载 ↓</span><span>收起介绍 ↑</span></span>
 			</div>
-			<Image class="cover" src={player} width={640} alt="软件界面预览" format="webp" />
+			<Image class="cover" src={stars} width={640} alt="软件界面预览" format="webp" />
 			</summary>
 			<div class="body">
+			<h3>3.0 系列 · 3.10 定档版</h3>
+			<p class="intro">从左上角切换 QQ 音乐、网易云音乐，打开蓝牙设置或从 USB 选曲。新歌开始播放后，三秒不操作就回到歌词。还在翻歌单，或已经暂停？列表会留在原处。</p>
+			<div class="actions">
+				<a class="download" href={url("/suixing/suixing-3.10.apk")} download="随行音乐-3.10.apk" data-no-swup>下载 3.10 APK · 39.71 MiB</a>
+				<a class="story" href={url("/posts/suixing-3/")}>阅读 3.x 开发手记 →</a>
+			</div>
+			<p class="note">请停车后再安装和设置。点击截图可查看原图。</p>
+			<div class="shots">
+				<a href={stars.src} target="_blank" rel="noopener" data-no-swup><Image src={stars} width={1440} alt="星灯绒梦下的横屏播放器" /><span>星灯绒梦 · 沉浸大字</span></a>
+			</div>
+			<div class="trio">
+				{[{src:source,label:"音源菜单就在按钮下方"},{src:portrait,label:"窄屏五键，播放键居中"},{src:walls,label:"十八款动态壁纸"}].map(({src,label}) => (
+					<a href={src.src} target="_blank" rel="noopener" data-no-swup><Image src={src} width={720} alt={label} loading="lazy" />{label}</a>
+				))}
+			</div>
+			<h3>版本回顾</h3>
+			<details class="history">
+			<summary><div><h2>2.0 系列 · 2.23</h2><p class="blurb">地图分屏、封面队列和前后排灯光联动</p><span class="story">查看原版介绍与下载</span></div><Image class="cover" src={player} width={640} alt="2.23 播放界面" /></summary>
 			<p class="intro"><strong>随行音乐 2.23 是 2.0 系列的稳定收官版。</strong>出发前，扫码登录 QQ 音乐和网易云音乐，从自己的歌单里挑歌。导航时留三分之一屏看歌词，停好车再把整块屏幕交给「雨夜都市」。可播放曲目取决于平台授权和账号权益。</p>
 			<div class="actions">
 				<a class="download" href={apk} download="随行音乐-2.23.apk" data-no-swup>
@@ -131,6 +154,14 @@ const apk = url("/suixing/suixing-2.23.apk");
 					</figure>
 				))}
 			</div>
+			</details>
+			<details class="history">
+				<summary><div><h2>1.0 系列 · 1.1.21 / 1.1.25</h2><p class="blurb">从记住上次的歌单，到双平台登录与分屏大字歌词</p><span class="story">查看早期版本与下载</span></div><Image class="cover" src={classic} width={640} alt="早期随行音乐播放页" /></summary>
+				<div class="actions">
+					<a class="story" href={url("/posts/suixing-music/")}>阅读 1.x 开发手记</a>
+					{["1.1.25","1.1.21"].map(v => <a class="download" href={url("/suixing/suixing-"+v+".apk")} download={"随行音乐-"+v+".apk"} data-no-swup>下载 {v} APK</a>)}
+				</div>
+			</details>
 			<button type="button" class="close-app">收起介绍 ↑</button>
 			</div>
 		</details>
@@ -157,6 +188,13 @@ const apk = url("/suixing/suixing-2.23.apk");
 	</script>
 </MainGridLayout>
 <style>
+	.trio { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:1rem; margin-top:1rem; font-size:.9rem; }
+	.trio img { width:100%; height:170px; object-fit:contain; background:#111827; border-radius:12px; margin-bottom:.5rem; }
+	.history { border:1px solid var(--line-divider-color); padding:0 1rem; margin-top:1rem; }
+	.history summary { padding:1rem 0; }
+	.history[open] { padding-bottom:1rem; }
+	.history h2 { font-size:1.1rem; }
+
 	details { scroll-margin-top:6rem; margin-bottom:1rem; border-radius:var(--radius-large); --pad:clamp(16px,3vw,28px); }
 	summary { display:grid; grid-template-columns:minmax(0,1fr) 32%; gap:1.25rem; align-items:center; padding:var(--pad); cursor:pointer; list-style:none; }
 	summary::-webkit-details-marker { display:none; }
@@ -165,8 +203,8 @@ const apk = url("/suixing/suixing-2.23.apk");
 	.blurb { line-height:1.65; margin:.8rem 0; }
 	.toggle,.close-app { display:inline-flex; background:var(--btn-regular-bg); color:var(--btn-content); border-radius:1.5rem; font-size:.9rem; padding:.4rem .9rem; font-weight:600; }
 	summary:hover h2 { color:var(--primary); }
-	.toggle span:last-child,details[open] .toggle span:first-child { display:none; }
-	details[open] .toggle span:last-child { display:inline; }
+	.toggle span:last-child,details[open] > summary .toggle span:first-child { display:none; }
+	details[open] > summary .toggle span:last-child { display:inline; }
 	.body { margin:0 var(--pad); padding-bottom:var(--pad); border-top:1px solid var(--line-divider-color); }
 	.codes { display:grid; grid-template-columns:repeat(2,minmax(0,205px)); gap:1rem; justify-content:center; }
 	.codes a { text-align:center; color:var(--btn-content); font-weight:600; font-size:.9rem; }
