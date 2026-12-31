@@ -2,6 +2,12 @@
 import { Image } from "astro:assets";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import { url } from "@/utils/url-utils";
+import home433 from "../assets/suixing433/installed433.png";
+import wide433 from "../assets/suixing433/dock-1500.png";
+import mini433 from "../assets/suixing433/dock-390.png";
+import account433 from "../assets/suixing433/account.png";
+import walls433 from "../assets/suixing433/wall.png";
+import layout433 from "../assets/suixing433/layout.png";
 import stars from "../content/posts/images/suixing3/stars.jpg";
 import source from "../content/posts/images/suixing3/source.jpg";
 import portrait from "../content/posts/images/suixing3/portrait.jpg";
@@ -100,10 +106,10 @@ const apk = url("/suixing/suixing-2.23.apk");
 					<p class="meta">Android 车机 · v4.3.3</p>
 				</div>
 			</header>
-				<p class="blurb">QQ 音乐和网易云音乐同时登录，切歌时保留当前页面。横屏主页底栏能看歌词，也能直接控制播放。</p>
+				<p class="blurb">QQ 音乐和网易云音乐可同时登录。横屏看歌词，分屏用大按键切歌，还能用自己的照片或视频做播放背景。</p>
 				<span class="toggle"><span>查看介绍与下载 ↓</span><span>收起介绍 ↑</span></span>
 			</div>
-			<Image class="cover" src={stars} width={640} alt="软件界面预览" format="webp" />
+			<Image class="cover" src={home433} width={640} alt="软件界面预览" format="webp" />
 			</summary>
 			<div class="body">
 			<h3>4.0 系列 · 4.3.3</h3>
@@ -115,7 +121,27 @@ const apk = url("/suixing/suixing-2.23.apk");
 			</div>
 			<p class="note">适用于 Android 8.0 及以上版本，请停车后再安装和设置。</p>
 
-			<h3>3.0 系列 · 3.10 定档版</h3>
+			<div class="current">
+				<a href={home433.src} target="_blank" rel="noopener" data-no-swup><Image src={home433} width={1500} alt="4.3.3 车机实拍截图，推荐歌单和底部播放栏" /></a>
+				<p class="note">4.3.3 车机截图 · 点击图片查看原图</p>
+				<div class="dock">
+					<Image src={wide433} alt="宽屏底栏，五键控制与当前歌词" />
+					<Image src={mini433} alt="窄屏底栏，保留切歌、播放和时速" />
+				</div>
+				<p class="note">播放栏随窗口宽度变化。窄屏下收起歌词，保留播放、切歌和时速。</p>
+				{[
+					{image:account433,title:"两个账号，各自记住喜欢的歌",text:"QQ 音乐和网易云音乐可以同时保持登录，收藏和历史按平台保存。切换平台时会停止当前播放。这里也能设置随速音量，或为兼容的氛围灯选择配色和节拍。"},
+					{image:walls433,title:"把自己的照片放进播放页",text:"除了 20 款预设动态壁纸，还能选本地图片或 MP4 视频。恢复默认壁纸后，可以让背景跟着专辑封面变色。开启夜间模式联动，车机入夜后画面会自动调暗。"},
+					{image:layout433,title:"分屏后，歌词依然看得清",text:"界面大小和歌词字号可以分开调。开启独立设置后，全屏、三分之二屏和三分之一屏各自记住偏好。想少看推荐，打开精简首页就只留我喜欢、置顶歌单和最近播放。"}
+				].map(({image,title,text})=><figure>
+					<a href={image.src} target="_blank" rel="noopener" data-no-swup><Image src={image} width={900} alt={title} loading="lazy" /></a>
+					<figcaption><strong>{title}</strong>{text}</figcaption>
+				</figure>)}
+				<p class="note">以上三张设置界面来自 4.3.3 安装包的本地预览。</p>
+			</div>
+			<h3>版本回顾</h3>
+			<details class="history">
+				<summary><div><h2>3.0 系列 · 3.10 定档版</h2><p class="blurb">切歌后自动返回大字歌词，内置十八款动态壁纸。</p><span class="story">查看原版介绍与下载</span></div><Image class="cover" src={stars} width={640} alt="3.10 播放页" /></summary>
 			<p class="intro">从左上角切换 QQ 音乐、网易云音乐，打开蓝牙设置或从 USB 选曲。新歌开始播放后，三秒不操作就回到歌词。还在翻歌单，或已经暂停？列表会留在原处。</p>
 			<div class="actions">
 				<a class="download" href={url("/suixing/suixing-3.10.apk")} download="随行音乐-3.10.apk" data-no-swup>下载 3.10 APK · 39.71 MiB</a>
@@ -130,7 +156,7 @@ const apk = url("/suixing/suixing-2.23.apk");
 					<a href={src.src} target="_blank" rel="noopener" data-no-swup><Image src={src} width={720} alt={label} loading="lazy" />{label}</a>
 				))}
 			</div>
-			<h3>版本回顾</h3>
+			</details>
 			<details class="history">
 			<summary><div><h2>2.0 系列 · 2.23</h2><p class="blurb">地图分屏、封面队列和前后排灯光联动</p><span class="story">查看原版介绍与下载</span></div><Image class="cover" src={player} width={640} alt="2.23 播放界面" /></summary>
 			<p class="intro"><strong>随行音乐 2.23 是 2.0 系列的稳定收官版。</strong>出发前，扫码登录 QQ 音乐和网易云音乐，从自己的歌单里挑歌。导航时留三分之一屏看歌词，停好车再把整块屏幕交给「雨夜都市」。可播放曲目取决于平台授权和账号权益。</p>
@@ -196,9 +222,19 @@ const apk = url("/suixing/suixing-2.23.apk");
 	</script>
 </MainGridLayout>
 <style>
+	.current img {display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line-divider)}
+	.current {margin:1.25rem 0 2rem}
+	.current figure {display:grid;grid-template-columns:48% 1fr;align-items:center;gap:1.25rem;margin:1.5rem 0;line-height:1.75}
+	.current figcaption strong {margin-top:0}
+	.dock {display:flex;align-items:center;gap:2%;margin-top:1rem}
+	.dock img:first-child {width:75%}
+	.dock img:last-child {width:23%}
+	:global(.dark) .download {background:#e2e8f0;color:#151922}
+	@media(max-width:680px){.current figure{grid-template-columns:1fr;gap:.7rem}.dock{display:grid;gap:.5rem}.dock img:first-child{width:100%}.dock img:last-child{width:55%}}
+
 	.trio { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:1rem; margin-top:1rem; font-size:.9rem; }
 	.trio img { width:100%; height:170px; object-fit:contain; background:#111827; border-radius:12px; margin-bottom:.5rem; }
-	.history { border:1px solid var(--line-divider-color); padding:0 1rem; margin-top:1rem; }
+	.history { border:1px solid var(--line-divider); padding:0 1rem; margin-top:1rem; }
 	.history summary { padding:1rem 0; }
 	.history[open] { padding-bottom:1rem; }
 	.history h2 { font-size:1.1rem; }
@@ -213,7 +249,7 @@ const apk = url("/suixing/suixing-2.23.apk");
 	summary:hover h2 { color:var(--primary); }
 	.toggle span:last-child,details[open] > summary .toggle span:first-child { display:none; }
 	details[open] > summary .toggle span:last-child { display:inline; }
-	.body { margin:0 var(--pad); padding-bottom:var(--pad); border-top:1px solid var(--line-divider-color); }
+	.body { margin:0 var(--pad); padding-bottom:var(--pad); border-top:1px solid var(--line-divider); }
 	.codes { display:grid; grid-template-columns:repeat(2,minmax(0,205px)); gap:1rem; justify-content:center; }
 	.codes a { text-align:center; color:var(--btn-content); font-weight:600; font-size:.9rem; }
 	.codes img { display:block; width:100%; height:auto; background:white; border-radius:12px; margin-bottom:.6rem; }
@@ -235,7 +271,7 @@ const apk = url("/suixing/suixing-2.23.apk");
 	.intro { line-height:1.85; margin:1.2rem 0; }
 	.actions { flex-wrap:wrap; gap:.75rem; }
 	.actions a { padding:.8rem 1.25rem; border-radius:14px; font-weight:650; gap:.5rem; justify-content:center; }
-	.download { color:white; background:#12695f; }
+	.download { color:white; background:#334155; }
 	.story { background:var(--btn-regular-bg); color:var(--btn-content); }
 	.actions a:hover { filter:brightness(1.12); }
 	.note { margin:1rem 0 1.4rem; }

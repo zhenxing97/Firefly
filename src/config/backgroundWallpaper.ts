@@ -40,12 +40,46 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 		// 桌面背景图片（多张则轮播/随机，见下方 carousel 配置）
 		desktop: [
 			"assets/images/DesktopWallpaper/laevatein-01.avif",
+			"/gallery-banners/11.webp",
+			"/gallery-banners/13.webp",
+			"/gallery-banners/16.webp",
+			"/gallery-banners/17.webp",
+			"/gallery-banners/18.webp",
+			"/gallery-banners/19.webp",
+			"/gallery-banners/2.webp",
+			"/gallery-banners/20.webp",
+			"/gallery-banners/21.webp",
+			"/gallery-banners/22.webp",
+			"/gallery-banners/23.webp",
+			"/gallery-banners/24.webp",
+			"/gallery-banners/25.webp",
+			"/gallery-banners/5.webp",
+			"/gallery-banners/6.webp",
+			"/gallery-banners/7.webp",
+			"/gallery-banners/8.webp",
 			"assets/images/DesktopWallpaper/laevatein-02.avif",
 			"assets/images/DesktopWallpaper/laevatein-03.avif",
 		],
 		// 移动背景图片
 		mobile: [
 			"assets/images/MobileWallpaper/laevatein-m1.avif",
+			"/gallery-banners/11.webp",
+			"/gallery-banners/13.webp",
+			"/gallery-banners/16.webp",
+			"/gallery-banners/17.webp",
+			"/gallery-banners/18.webp",
+			"/gallery-banners/19.webp",
+			"/gallery-banners/2.webp",
+			"/gallery-banners/20.webp",
+			"/gallery-banners/21.webp",
+			"/gallery-banners/22.webp",
+			"/gallery-banners/23.webp",
+			"/gallery-banners/24.webp",
+			"/gallery-banners/25.webp",
+			"/gallery-banners/5.webp",
+			"/gallery-banners/6.webp",
+			"/gallery-banners/7.webp",
+			"/gallery-banners/8.webp",
 			"assets/images/MobileWallpaper/laevatein-m2.avif",
 		],
 		// 背景视频播放地址
@@ -57,8 +91,8 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 	// 横幅壁纸和全屏壁纸共享配置
 	common: {
 		// 壁纸遮罩暗度，让横幅文字显示更清晰，0-1之间，值越大越暗
-		// 三张壁纸亮度不同（约 105~134），0.28 可保证白字在各张上都清晰
-		dimOpacity: 0.28,
+		// 为浅色画面保留标题对比度
+		dimOpacity: 0.38,
 		// 多视频播放模式："order" 顺序循环，"random" 随机切换（仅当 playerUrl 为数组时生效）
 		playerMode: "random",
 		// 主页横幅文字

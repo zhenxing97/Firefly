@@ -231,6 +231,7 @@ html {
         -webkit-backdrop-filter: none !important;
     }
     
+    :root:not(.enable-card-border) .card-base { box-shadow: 0 0 0 1px var(--line-divider), 0 5px 20px #0f172a08; }
     .card-base {
         @apply rounded-(--radius-large) overflow-hidden bg-(--card-bg) transition-colors duration-150;
     }
