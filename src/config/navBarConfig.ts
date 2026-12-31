@@ -42,6 +42,8 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		icon: "material-symbols:apps",
 	});
 
+	links.push({ name: "莱万汀画廊", url: "/laevatain/", icon: "material-symbols:photo-library" });
+
 	//社交及其子菜单
 	links.push({
 		name: "社交",

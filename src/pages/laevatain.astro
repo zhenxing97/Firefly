@@ -1,0 +1,29 @@
+---
+import {Image} from "astro:assets";
+import type { ImageMetadata } from "astro";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+const images = import.meta.glob<ImageMetadata>("../assets/laevatain/*.png",{ eager:true, import:"default" });
+const collections = [
+{name:"心火篇",art:[{image:images["../assets/laevatain/21.png"],title:"心火"},{image:images["../assets/laevatain/22.png"],title:"偏心的伞"},{image:images["../assets/laevatain/23.png"],title:"留给你的那支"},{image:images["../assets/laevatain/24.png"],title:"守夜人"},{image:images["../assets/laevatain/25.png"],title:"与凤同行"},]},
+{name:"四兄弟",art:[{image:images["../assets/laevatain/5.png"],title:"赤月下的冰淇淋"},{image:images["../assets/laevatain/6.png"],title:"海边的甜筒保卫战"},{image:images["../assets/laevatain/7.png"],title:"雪夜末班车"},{image:images["../assets/laevatain/8.png"],title:"谁说我想抱你们了"},{image:images["../assets/laevatain/11.png"],title:"一叶追风"},{image:images["../assets/laevatain/13.png"],title:"暮色篝火"},]},
+{name:"独行",art:[{image:images["../assets/laevatain/2.png"],title:"雨夜灯影"},{image:images["../assets/laevatain/16.png"],title:"破晓之刃"},{image:images["../assets/laevatain/17.png"],title:"落雪余温"},{image:images["../assets/laevatain/18.png"],title:"海盐假日"},{image:images["../assets/laevatain/19.png"],title:"日落回廊"},{image:images["../assets/laevatain/20.png"],title:"赤月静海"},]},
+];
+---
+<MainGridLayout title="莱万汀画廊" description="心火、四兄弟与独行，十七幅横屏插画。">
+<article class="card-base text-90">
+<h1>莱万汀画廊</h1>
+<p>17 幅横屏插画 · 点图看大图，点「原图」保存。</p>
+<nav>{collections.map((g,i)=><a href={"#series"+i}>{g.name} · {g.art.length}</a>)}</nav>
+{collections.map((g,i)=><section id={"series"+i}>
+<h2>{g.name}</h2>
+<div>{g.art.map(({image,title},j)=><figure>
+<a href={image.src} target="_blank" rel="noopener" data-no-swup><Image src={image} width={i===0&&j===0?1440:820} format="webp" quality={88} alt={title} loading={i===0&&j===0?"eager":"lazy"}/></a>
+<figcaption>{title}<a href={image.src} download={title+".png"} data-no-swup aria-label={"下载"+title}><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888888' stroke-width='1.6'%3E%3Cpath d='M8 1v10M4 7l4 4 4-4M2 11v3h12v-3'/%3E%3C/svg%3E" alt=""/>原图</a></figcaption>
+</figure>)}</div>
+</section>)}
+<a href="/posts/suixing-4/">阅读随行音乐 4.0 开发手记 →</a>
+</article>
+</MainGridLayout>
+<style>
+article{padding:clamp(16px,3vw,36px)}h1,h2{font-weight:750;font-size:1.8rem}p{opacity:.8;margin:.6rem 0 1rem}nav{display:flex;gap:.6rem;flex-wrap:wrap}a{color:var(--btn-content)}nav a{padding:.45rem .85rem;border-radius:2rem;background:var(--btn-regular-bg)}section{scroll-margin-top:6rem;margin:1.8rem 0}h2{font-size:1.35rem;margin-bottom:1rem}div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}section:first-of-type figure:first-child{grid-column:1/-1}figure>a img{width:100%;height:auto;border-radius:14px}figcaption,figcaption a{display:flex;align-items:center;gap:.4rem;justify-content:space-between}figcaption{padding:.6rem 0}figcaption a{font-size:.9rem}@media(max-width:620px){div{grid-template-columns:1fr}}
+</style>
