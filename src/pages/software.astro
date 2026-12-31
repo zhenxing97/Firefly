@@ -8,6 +8,32 @@ import mini433 from "../assets/suixing433/dock-390.png";
 import account433 from "../assets/suixing433/account.png";
 import walls433 from "../assets/suixing433/wall.png";
 import layout433 from "../assets/suixing433/layout.png";
+import dutyBar from "../content/posts/images/windows-tools/dock.png";
+import dutySettings from "../content/posts/images/windows-tools/settings.png";
+import qingdu from "../content/posts/images/windows-tools/qingdu.png";
+const tools = [
+	{
+		id: "desk-duty", title: "桌面值守台", icon: "desk", meta: "Windows 32 / 64 位 · v2.0",
+		description: "鼠标移到屏幕上沿，展开十个快捷入口和交接备忘。需要一直运行的程序，交给独立的监控列表。",
+		cover: dutySettings, file: "desk-duty-2.0.zip", filename: "桌面值守台_v2.0_免安装.zip", label: "下载免安装 ZIP · 40.88 KiB",
+		sha: "47bcb499eeb4ded53e90d16fa77d5b748ed712a42e8e2c21ead4c920a1730cf1",
+		note: "解压后运行 EXE，需要 .NET Framework 4.5 或以上。守护只检查进程是否存在，无法识别卡死或掉线。",
+		images: [
+			{src:dutyBar, caption:"工具栏 · 左右各五个位置，拖入程序、快捷方式或文件夹即可。中间的备忘自动保存，移开鼠标就能收起整条工具栏。"},
+			{src:dutySettings, caption:"进程守护 · 默认每 15 秒巡检一次，意外退出时尝试重新启动。可从 1.1 导入监控项，按天查看日志。手动关闭受监控的程序前，请先停用对应项。"}
+		]
+	},
+	{
+		id: "qingdu", title: "轻渡", icon: "qingdu", meta: "Windows 10 / 11 x64 · v7.0 轻便版",
+		description: "局域网里一次发给两台电脑。拖入文件夹，原生快传保留目录结构，断线后可在原任务中重试。",
+		cover: qingdu, file: "qingdu-7.0-lite.exe", filename: "轻渡7.0.exe", label: "下载轻便版 EXE · 35.08 MiB",
+		sha: "4737464956b6fe031f90088b436fb8d3aa0194df0b3ea921e8bd665829a263c8",
+		note: "仅含未签名的主程序，首次启动释放约 90 MB 组件。需要 .NET Framework 4.8 或以上，实时共享另需 WebView2。下载不含离线运行库。",
+		images: [
+			{src:qingdu,caption:"选好协作网卡，核对附近设备，再拖入文件或发送剪贴板文本。接收的文件按发送方和时间分批存入桌面的轻渡收件箱。选定网卡断开后，协作会暂停。"}
+		]
+	}
+];
 import stars from "../content/posts/images/suixing3/stars.jpg";
 import source from "../content/posts/images/suixing3/source.jpg";
 import portrait from "../content/posts/images/suixing3/portrait.jpg";
@@ -49,6 +75,34 @@ const apk = url("/suixing/suixing-2.23.apk");
 <MainGridLayout title="我的软件" description="我开发的应用、安装包与开发手记。">
 	<section class="software text-90">
 		<h1>我的软件</h1>
+		{tools.map(tool => (
+			<details class="card-base" name="apps" id={tool.id}>
+				<summary>
+					<div>
+						<header>
+							<img class="app-icon" src={url("/windows-tools/"+tool.icon+".png")} width="48" height="48" alt="" />
+							<div><h2>{tool.title}</h2><p class="meta">{tool.meta}</p></div>
+						</header>
+						<p class="blurb">{tool.description}</p>
+						<span class="toggle"><span>查看介绍与下载 ↓</span><span>收起介绍 ↑</span></span>
+					</div>
+					<Image class="cover tool-cover" src={tool.cover} width={640} alt={tool.title+"界面预览"} format="webp" />
+				</summary>
+				<div class="body">
+					<div class="actions tool-links">
+						<a class="download" href={url("/windows-tools/"+tool.file)} download={tool.filename} data-no-swup>{tool.label}</a>
+						<a class="story" href={url("/posts/"+tool.id+"/")}>阅读使用与开发手记 →</a>
+					</div>
+					<p class="note">{tool.note}</p>
+					<details class="checksum"><summary>查看 SHA-256 校验值</summary><code>{tool.sha}</code></details>
+					{tool.images.map(({src,caption})=><figure class="tool-shot">
+						<a href={src.src} data-no-swup target="_blank" rel="noopener"><Image src={src} width={Math.min(src.width,1280)} alt={caption.split("。")[0]} loading="lazy" /></a>
+						<figcaption>{caption}</figcaption>
+					</figure>)}
+					<button type="button" class="close-app">收起介绍 ↑</button>
+				</div>
+			</details>
+		))}
 		<details class="card-base" name="apps" id="usb-toolbox">
 			<summary>
 			<div>
@@ -222,6 +276,15 @@ const apk = url("/suixing/suixing-2.23.apk");
 	</script>
 </MainGridLayout>
 <style>
+	.cover.tool-cover {object-fit:contain}
+	.tool-links {margin-top:1.25rem}
+	.checksum summary {display:block;padding:0;color:var(--btn-content);font-size:.9rem}
+	.checksum summary::before {content:"+ "}
+	.checksum[open] summary::before {content:"− "}
+	.checksum code {overflow-wrap:anywhere;white-space:normal;font-size:.82rem}
+	.tool-shot {margin:1.6rem 0}
+	.tool-shot img {display:block;width:100%;max-height:540px;object-fit:contain;border-radius:12px;margin-bottom:.8rem}
+
 	.current img {display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line-divider)}
 	.current {margin:1.25rem 0 2rem}
 	.current figure {display:grid;grid-template-columns:48% 1fr;align-items:center;gap:1.25rem;margin:1.5rem 0;line-height:1.75}
