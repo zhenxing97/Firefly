@@ -15,33 +15,26 @@ body.clean aside{display:none}
 @media(max-width:800px){nav{grid-template-columns:repeat(4,1fr);gap:10px}header{gap:6px}header button{padding:9px;font-size:14px}small{display:none}}
 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 aside{padding:8vh 3vw 2vh;background:linear-gradient(transparent,#070d18df 25%,#060a10f2)}
-header{margin-bottom:12px}nav{grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;max-height:36vh;overflow:auto;padding:4px}
-nav.legacy{grid-template-columns:repeat(8,minmax(0,1fr))}
+header{margin-bottom:12px}nav{grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;max-height:36vh;overflow:auto;padding:4px}
 nav img{max-height:10vh;margin-bottom:5px}nav button{font-size:clamp(12px,1vw,16px);padding-bottom:6px}
-.versions{display:flex;gap:4px;background:#101725d9;border-radius:24px;padding:4px}
-a{color:#c8d6ed;text-decoration:none;padding:8px 14px;border-radius:22px;font-size:14px;white-space:nowrap}
-a[aria-current]{background:#ebf6ff;color:#112030;font-weight:bold}
-button{white-space:nowrap}button:hover{cursor:pointer}
-@media(max-width:1000px){header{flex-wrap:wrap}.versions{order:-1}nav,nav.legacy{grid-template-columns:repeat(4,minmax(0,1fr))}nav button{white-space:normal}h1{font-size:18px}small{display:none}}
+.versions{background:#101725d9;border-radius:24px;padding:8px 14px;font-size:14px}button{white-space:nowrap}button:hover{cursor:pointer}
+@media(max-width:1000px){header{flex-wrap:wrap}.versions{order:-1}nav{grid-template-columns:repeat(4,minmax(0,1fr))}nav button{white-space:normal}h1{font-size:18px}small{display:none}}
 @media(max-width:620px){.versions{margin-right:30%}header button{font-size:12px;padding:8px}h1{font-size:16px}nav{grid-template-columns:repeat(3,minmax(0,1fr))}aside{padding-top:5vh}}
-@media(max-height:520px){nav,nav.legacy{display:flex}nav button{flex:0 0 106px}header{margin-bottom:4px}aside{padding-top:4vh}}
+@media(max-height:520px){nav{display:flex}nav button{flex:0 0 106px}header{margin-bottom:4px}aside{padding-top:4vh}}
 </style>
 <body class="player-open"><main title=""></main>
-<aside><header><div class="versions"><a href="?v=3">3.10 · 18 款</a><a href="?v=2">2.0 · 8 款</a></div><small></small><h1></h1><button id="pause">暂停</button><button id="clean">纯画面</button><button id="full">全屏</button></header><nav></nav></aside>
+<aside><header><div class="versions">随行音乐 4.3.3 · 20 款</div><small></small><h1></h1><button id="pause">暂停</button><button id="clean">纯画面</button><button id="full">全屏</button></header><nav></nav></aside>
+<script src="js/whale.js"></script>
+<script src="js/seasons.js"></script>
+<script src="js/city.js"></script>
+<script src="js/ember.js"></script>
+<script src="js/cats.js"></script>
+<script src="js/five.js"></script>
+<script src="js/motion.js"></script>
 <script>
-function selection(search){
- const params=new URLSearchParams(search),version=params.get('v')==='2'?'2':'3';
- const raw=params.get('n'),max=version==='2'?8:18;
- return {version,index:/^\d+$/.test(raw)&&+raw>=1&&+raw<=max?Number(raw)-1:0}
-}
-const selected=selection(location.search),legacy=selected.version==='2';
-const scenes=legacy?[["aurora", "碧光峡湾", "walls/aurora.png"], ["coast", "暮色公路", "walls/coast.png"], ["silk", "紫绸流光", "walls/silk.png"], ["whale", "深海流光", "walls/whale.png"], ["gold", "银杏秋韵", "walls/gold.png"], ["sakura", "樱落浅梦", "walls/sakura.png"], ["snow", "雪域之巅", "walls/snow.png"], ["city", "雨夜都市", "walls/city.png"]]:[["aurora", "碧光峡湾·动效", "walls/aurora.png"], ["fjord", "碧光峡湾·静境", "v310/walls/fjord.webp"], ["coast", "暮色公路", "walls/coast.png"], ["cape", "暮色岬湾", "v310/walls/cape.webp"], ["silk", "紫绸流光", "walls/silk.png"], ["whale", "深海流光", "v310/walls/whale.webp"], ["gold", "浮金沙脊", "v310/walls/gold.webp"], ["sakura", "绯霞云海", "v310/walls/sakura.webp"], ["snow", "雾隐雪峰", "v310/walls/snow.webp"], ["city", "长虹玻璃", "v310/walls/city.webp"], ["orbit", "舷窗外的日出", "v310/walls/orbit.png"], ["boxcat", "纸箱捉迷藏", "v310/walls/boxcat.png"], ["ember", "绯刃流火", "v310/walls/ember.png"], ["sunrail", "午后小站", "v310/walls/sunrail.png"], ["starquilt", "星灯绒梦", "v310/walls/starquilt.png"], ["moonfire", "绯月灵焰", "v310/walls/moonfire.png"], ["berrysea", "莓夏海风", "v310/walls/berrysea.png"], ["sunblade", "逐日焰锋", "v310/walls/sunblade.png"]];
-document.querySelectorAll('.versions a')[legacy?1:0].setAttribute('aria-current','page');
-document.querySelector('nav').classList.toggle('legacy',legacy);
-async function init(){
- for(const name of (legacy?'whale seasons city motion':'whale seasons city ember cats motion').split(' ')){
-  await new Promise((resolve,reject)=>{const el=document.createElement('script');el.src=(legacy?'js/':'v310/js/')+name+'.js';el.onload=resolve;el.onerror=reject;document.head.append(el)})
- }
+const scenes=[["aurora", "碧光峡湾", "walls/aurora.png"], ["coast", "暮色公路", "walls/coast.png"], ["cape", "暮色岬湾", "walls/cape.webp"], ["silk", "紫绸流光", "walls/silk.png"], ["whale", "深海流光", "walls/whale.webp"], ["gold", "浮金沙脊", "walls/gold.webp"], ["sakura", "绯霞云海", "walls/sakura.webp"], ["snow", "雾隐雪峰", "walls/snow.webp"], ["city", "长虹玻璃", "walls/city.webp"], ["orbit", "舷窗外的日出", "walls/orbit.png"], ["sunrail", "午后小站", "walls/sunrail.png"], ["starquilt", "星灯绒梦", "walls/starquilt.png"], ["ember", "绯刃流火", "walls/ember.png"], ["scarletmist", "雨夜枫影", "walls/scarletmist.png"], ["sundapple", "海风午后", "walls/sundapple.png"], ["moonfire", "绯月灵焰", "walls/moonfire.png"], ["berrysea", "莓夏海风", "walls/berrysea.png"], ["bivouac", "暮色篝火", "walls/bivouac.png"], ["runeblade", "雪岭焰刃", "walls/runeblade.png"], ["maplechase", "逐枫", "walls/maplechase.png"]];
+const n=Number(new URLSearchParams(location.search).get('n'));
+function init(){
 const cycleIndex=(index,delta,size)=>{
  if(![index,delta,size].every(Number.isSafeInteger)||size<=0)return -1;
  let a=index%size,b=delta%size;if(a<0)a+=size;if(b<0)b+=size;
@@ -59,7 +52,7 @@ function choose(n){
  menu.children[n].scrollIntoView({block:'nearest',inline:'nearest'});
  SceneMotion.sync(panel,id,url,{x:50,y:50});label()
 }
-scenes.forEach(([id,name],i)=>{const b=document.createElement('button'),im=new Image();im.src=legacy?scenes[i][2]:'v310/thumbs/'+id+'.jpg';im.alt='';b.append(im,name);b.onclick=()=>choose(i);menu.append(b)});
+scenes.forEach(([id,name],i)=>{const b=document.createElement('button'),im=new Image();im.src='thumbs/'+id+'.jpg';im.alt='';b.append(im,name);b.onclick=()=>choose(i);menu.append(b)});
 $('#pause').onclick=()=>{paused=!paused;SceneMotion.hold(panel,paused);label()};
 panel.onclick=$('#clean').onclick=()=>document.body.classList.toggle('clean');
 $('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
@@ -70,7 +63,7 @@ document.onkeydown=e=>{
  if(e.key==='Escape')document.body.classList.remove('clean')
 };
 window.onresize=()=>{if(!paused)SceneMotion.sync(panel,scenes[index][0],scenes[index][2],{x:50,y:50})};
-reduce.addListener(label);choose(selected.index)
+reduce.addListener(label);choose(Number.isInteger(n)&&n>0&&n<=scenes.length?n-1:0)
 }
-init().catch(()=>document.querySelector("h1").textContent="加载失败，请刷新")
+init()
 </script></body></html>

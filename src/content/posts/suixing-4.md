@@ -77,4 +77,4 @@ slug: suixing-4
 
 ---
 
-[回看随行音乐的历史版本](/software/#suixing) · [浏览莱万汀画廊](/laevatain/) · [体验 3.10 和 2.0 的动态壁纸](/suixing/wallpapers.html)
+[回看随行音乐的历史版本](/software/#suixing) · [浏览莱万汀画廊](/laevatain/) · [体验 4.3.3 的 20 款动态壁纸](/suixing/wallpapers)
